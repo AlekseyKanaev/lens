@@ -1,0 +1,3 @@
+{
+  "consumers": ["json", "slog", "zap"]
+}

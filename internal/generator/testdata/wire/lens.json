@@ -1,0 +1,4 @@
+{
+  "types": ["Data", "Labels", "Header"],
+  "embedded": "inline"
+}

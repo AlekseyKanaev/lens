@@ -1,0 +1,9 @@
+{
+  "types": ["Shipment", "Pickup"],
+  "api": "functions",
+  "views": ["audit"],
+  "strict": true,
+  "dynamic": {
+    "Shipment.Stop": ["Address", "*Address"]
+  }
+}

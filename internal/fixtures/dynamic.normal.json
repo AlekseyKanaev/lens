@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "types": ["DeliveryBatch", "Address", "PickupPoint"],
+  "views": ["audit", "debug"]
+}

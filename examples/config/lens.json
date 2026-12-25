@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "types": ["User"],
+  "views": ["audit", "debug"],
+  "strict": true,
+  "consumers": ["json", "slog"],
+  "embedded": "nested",
+  "output": "zz_lens.gen.go"
+}

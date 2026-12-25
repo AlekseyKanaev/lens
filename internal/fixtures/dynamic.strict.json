@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "types": ["DeliveryBatch", "Address", "PickupPoint"],
+  "views": ["audit", "debug"],
+  "strict": true,
+  "dynamic": {
+    "DeliveryBatch.Destination": ["Address", "*Address"]
+  }
+}

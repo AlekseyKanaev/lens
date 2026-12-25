@@ -1,0 +1,85 @@
+name: Test Lens
+
+"on": [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          # Match the Go version used to build the pinned linter.
+          go-version: '1.26.x'
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: v2.12.2
+          args: --timeout=7m ./...
+
+  test:
+    name: Go ${{ matrix.go }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        go: ['1.24.x', stable]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+      - run: go version
+      - run: go mod tidy -diff
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            printf '%s\n' "$unformatted"
+            exit 1
+          fi
+      - run: go build ./...
+      - run: go test ./...
+      - run: go vet ./...
+      - name: Test the embedded presence benchmark harness
+        if: runner.os == 'Linux' && matrix.go == 'stable'
+        run: go run ./benchmarks/presence/run.go -local -count=1
+      - name: Check runtime, generated example and output writer for races
+        if: runner.os == 'Linux' && matrix.go == 'stable'
+        run: go test -race . ./examples/config ./internal/output
+      - name: Check the configured example without writing files
+        working-directory: examples/config
+        run: go run ../../cmd/lensgen -check
+      - name: Check the optional Zap module
+        working-directory: examples/zap
+        run: |
+          go mod tidy -diff
+          go test ./...
+          go vet ./...
+          go tool lensgen -check
+      - name: Verify all generated examples are committed and current
+        if: runner.os == 'Linux'
+        run: |
+          go generate ./examples/...
+          git diff --exit-code -- examples/
+          untracked=$(git ls-files --others --exclude-standard -- examples/)
+          if [ -n "$untracked" ]; then
+            printf 'Untracked examples after generation\n%s\n' "$untracked"
+            exit 1
+          fi

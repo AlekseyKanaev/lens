@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem with Lens.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report will be public.** If Lens may disclose sensitive data or you suspect a security issue, stop here and follow the private reporting instructions in `SECURITY.md`.
+
+        Use invented values throughout. Leave out real logs, credentials, personal information and private source code.
+  - type: input
+    id: versions
+    attributes:
+      label: Lens and Go versions
+      description: Include the Lens tag or commit and the output of `go version`.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the smallest Go struct, relevant tags, configuration and commands that reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Describe the difference using only synthetic inputs and outputs.
+    validations:
+      required: true

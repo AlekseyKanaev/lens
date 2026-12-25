@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: monthly
+    # Keep Go 1.24 support. x/tools v0.43.0 requires Go 1.25.
+    ignore:
+      - dependency-name: "golang.org/x/tools"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+    groups:
+      go-modules:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]

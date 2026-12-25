@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an improvement to Lens.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only invented examples. Never include real logs, credentials or personal information.
+        For suspected data exposure or security issues, follow the private reporting instructions in `SECURITY.md`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the use case and where the current behavior falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Show a small example with a struct tag or command and the output you expect.
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Data visibility and failure handling
+      description: Which values should be visible in each view? What should happen when a transformation fails?

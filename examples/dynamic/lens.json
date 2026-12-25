@@ -1,0 +1,7 @@
+{
+  "types": ["DeliveryBatch", "PickupPoint"],
+  "strict": true,
+  "dynamic": {
+    "DeliveryBatch.Destination": ["Address", "*Address"]
+  }
+}
