@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 824 256" fill="#0b1c39">
+  <title>Lens</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .blue { fill: #518aff; }
+      #wordmark { fill: white; }
+    }
+  </style>
+  <g id="mark" transform="translate(128 128)">
+    <defs>
+      <path id="arc" d="M-127.9-5A128 128 0 0 1 59.62-113.27L40.6-80.32A90 90 0 0 0-89.86-5Z"/>
+    </defs>
+    <use xlink:href="#arc" fill="#08cbe8"/>
+    <use xlink:href="#arc" transform="rotate(120)" fill="#008fa6"/>
+    <g class="blue" fill="#135bea">
+      <use xlink:href="#arc" transform="rotate(240)"/>
+      <path d="M-59-50H32L13-26H-59Z M48-50H59V-26H29Z
+               M-59-12H2L-18 12H-59Z M18-12H59V12H-2Z
+               M-59 26H-29L-48 50H-59Z M-13 26H59V50H-32Z"/>
+    </g>
+  </g>
+  <g id="wordmark" transform="translate(300 44) scale(1.68)">
+    <path d="M0 0H25V78H67V100H0Z"/>
+    <path fill-rule="evenodd" d="M147 70H96C97 79 105 84 114 84Q125 84 133 76L146 88Q134 102 113 102C89 102 72 87 72 64C72 42 88 25 110 25C136 25 150 43 147 70Z
+      M96 56H125C124 48 119 43 110 43C103 43 98 48 96 56Z"/>
+    <path d="M158 27H182V37C187 29 195 25 205 25C222 25 231 36 231 54V100H207V60C207 50 203 46 195 46S182 52 182 61V100H158Z"/>
+    <path d="M241 91L251 75C259 81 269 84 277 84Q286 84 286 79C286 70 243 76 243 49C243 34 256 25 274 25Q292 25 306 34L297 50Q285 43 274 43Q266 43 266 48C266 57 309 52 309 78C309 94 296 102 277 102Q256 102 241 91Z"/>
+  </g>
+</svg>

@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" align="right" width="72" height="72" alt="">
+
 # Lens
 
 [![CI on main](https://github.com/AlekseyKanaev/lens/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/AlekseyKanaev/lens/actions/workflows/test.yml)
