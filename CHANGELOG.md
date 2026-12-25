@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.1.0 (unreleased)
+## v0.1.0 — 2026-12-25
 
-Lens generates typed Go views for JSON and structured logging. The generator and runtime require Go 1.24 or newer.
+This first release of Lens generates typed Go views for JSON and structured logging. The generator and runtime require Go 1.24 or newer.
 
 Mark a struct with `//lens:generate` or select it with `-type`. Fields without a matching rule stay out of the view. Use `-strict` to require an explicit decision for each field in each view. Shared rules, independent named views, local formatters, masking and optional fields let you choose what each destination receives.
 
