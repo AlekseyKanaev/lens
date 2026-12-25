@@ -1,6 +1,4 @@
-<img src="assets/icon.svg" align="right" width="72" height="72" alt="">
-
-# Lens
+# <img src="assets/icon.svg" align="left" width="40" height="40" alt="">Lens
 
 [![CI on main](https://github.com/AlekseyKanaev/lens/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/AlekseyKanaev/lens/actions/workflows/test.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/AlekseyKanaev/lens.svg)](https://pkg.go.dev/github.com/AlekseyKanaev/lens)
