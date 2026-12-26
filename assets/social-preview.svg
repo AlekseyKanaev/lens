@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640">
+  <title>Lens — One struct. Many views.</title>
+  <!-- Export with rsvg-convert assets/social-preview.svg -o assets/social-preview.png using Avenir Next and Menlo. -->
+  <defs>
+    <linearGradient id="background" x2="1" y2="0.35">
+      <stop stop-color="#08172f"/>
+      <stop offset="1" stop-color="#0b2245"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#115beb" stop-opacity="0"/>
+      <stop offset="1" stop-color="#125af0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#background)"/>
+  <g transform="translate(990 0) skewX(-38.66)">
+    <path d="M470 0H890V640H470Z" fill="#125af0"/>
+    <path d="M395 0H435V640H395Z" fill="#00b6d2"/>
+    <path d="M0 0H360V640H0Z" fill="url(#beam)" opacity=".32"/>
+  </g>
+
+  <g transform="translate(72 60) scale(.36)" fill="white">
+    <g id="mark" transform="translate(128 128)">
+      <defs>
+        <path id="arc" d="M-127.9-5A128 128 0 0 1 59.62-113.27L40.6-80.32A90 90 0 0 0-89.86-5Z"/>
+      </defs>
+      <use xlink:href="#arc" fill="#08cbe8"/>
+      <use xlink:href="#arc" transform="rotate(120)" fill="#008fa6"/>
+      <g fill="#518aff">
+        <use xlink:href="#arc" transform="rotate(240)"/>
+        <path d="M-59-50H32L13-26H-59Z M48-50H59V-26H29Z
+                 M-59-12H2L-18 12H-59Z M18-12H59V12H-2Z
+                 M-59 26H-29L-48 50H-59Z M-13 26H59V50H-32Z"/>
+      </g>
+    </g>
+    <g id="wordmark" transform="translate(300 44) scale(1.68)">
+      <path d="M0 0H25V78H67V100H0Z"/>
+      <path fill-rule="evenodd" d="M147 70H96C97 79 105 84 114 84Q125 84 133 76L146 88Q134 102 113 102C89 102 72 87 72 64C72 42 88 25 110 25C136 25 150 43 147 70Z
+        M96 56H125C124 48 119 43 110 43C103 43 98 48 96 56Z"/>
+      <path d="M158 27H182V37C187 29 195 25 205 25C222 25 231 36 231 54V100H207V60C207 50 203 46 195 46S182 52 182 61V100H158Z"/>
+      <path d="M241 91L251 75C259 81 269 84 277 84Q286 84 286 79C286 70 243 76 243 49C243 34 256 25 274 25Q292 25 306 34L297 50Q285 43 274 43Q266 43 266 48C266 57 309 52 309 78C309 94 296 102 277 102Q256 102 241 91Z"/>
+    </g>
+  </g>
+
+  <g font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" fill="#f7fbff">
+    <text x="68" y="252" font-size="80" font-weight="bold" letter-spacing="-2.5">One struct. <tspan fill="#2addf0">Many views.</tspan></text>
+    <text x="72" y="307" font-size="34" font-weight="500" fill="#c1d3eb">Typed Go views for JSON and structured logs.</text>
+  </g>
+
+  <g font-family="Menlo, monospace" font-size="27" fill="#eef6ff">
+    <g fill="#46dae9" font-weight="bold">
+      <text x="72" y="395">Default</text>
+      <text x="72" y="449">Audit</text>
+      <text x="72" y="503">Debug</text>
+    </g>
+    <text x="240" y="395">{"id":7,"account":"***78"}</text>
+    <text x="240" y="449">{"id":7,"account":"***5678"}</text>
+    <text x="240" y="503">{"id":7,"trace_id":"trace-42"}</text>
+    <text x="72" y="586" font-size="22" fill="#9fb4d0">github.com/AlekseyKanaev/lens</text>
+  </g>
+</svg>

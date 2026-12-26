@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <title>Lens</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .blue { fill: #518aff; }
+    }
+  </style>
+  <g id="mark" transform="translate(128 128)">
+    <defs>
+      <path id="arc" d="M-127.9-5A128 128 0 0 1 59.62-113.27L40.6-80.32A90 90 0 0 0-89.86-5Z"/>
+    </defs>
+    <use xlink:href="#arc" fill="#08cbe8"/>
+    <use xlink:href="#arc" transform="rotate(120)" fill="#008fa6"/>
+    <g class="blue" fill="#135bea">
+      <use xlink:href="#arc" transform="rotate(240)"/>
+      <path d="M-59-50H32L13-26H-59Z M48-50H59V-26H29Z
+               M-59-12H2L-18 12H-59Z M18-12H59V12H-2Z
+               M-59 26H-29L-48 50H-59Z M-13 26H59V50H-32Z"/>
+    </g>
+  </g>
+</svg>

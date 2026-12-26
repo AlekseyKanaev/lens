@@ -1,6 +1,8 @@
 # Running the Lens examples
 
-Run these commands from the Lens project root with Go 1.24 or newer. Each example includes its generated Go file, so you can run it immediately. Start with [the input struct](basic/main.go), compare [the generated view](basic/zz_lens.gen.go) and check [the expected JSON](basic/main_test.go).
+To try Lens without a checkout, [run the one-command demo](../README.md#try-lens-in-one-command).
+
+Run the commands below from the Lens project root with Go 1.24 or newer. Each example includes its generated Go file, so you can run it immediately. Start with [the input struct](basic/main.go), compare [the generated view](basic/zz_lens.gen.go) and check [the expected JSON](basic/main_test.go).
 
 ```sh
 go run ./examples/basic
